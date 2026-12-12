@@ -1,0 +1,8 @@
+{
+  "scope": "提取 K 根文件中单行 import name from 声明，识别相对路径和带引用的远程包，最多 64 项。不解析多行、转义或块注释。",
+  "domain": "8 个导入名交叉组合，拒绝重复并保持旧结果。",
+  "mutant": [
+    "        for j in tmp.n { if tmp.names[j][..] == name { return false; } }",
+    "        for j in tmp.n { if tmp.names[j][..] != name { return false; } }"
+  ]
+}
