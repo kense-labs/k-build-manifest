@@ -3,7 +3,7 @@ namespace build_manifest;
 import std;
 
 struct Manifest { names: u8[..63][64] = [default<u8[..63]>(); 64], sources: u8[..255][64] = [default<u8[..255]>(); 64], n: i64 = 0 }
-fn parse_manifest(s: const u8[:], out: Manifest&) -> bool {
+inline fn parse_manifest(s: const u8[:], out: Manifest&) -> bool {
     var tmp = Manifest { .. };
     for line in split(s, '\n') { let row = trim(line); if !starts_with(row, "import ") { continue; }
         let name, rest, has = split_once(row[7..], " from "); if !has { continue; }
